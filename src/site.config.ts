@@ -20,8 +20,7 @@ export const site = {
   description:
     "A private travel journal built around a map: remember where you've been, keep every place you loved, and share the best of any trip in one link.",
   // Production URL with https:// and no trailing slash. e.g. "https://example.com"
-  // Empty until there's a domain (README, Before launch).
-  url: "",
+  url: "https://pinsandpostcards.com",
 
   // ---------------------------------------------------------------------------
   // OPTIONAL - BRANDING

@@ -53,12 +53,12 @@ export default defineConfig({
       subsets: ["latin", "latin-ext"],
       fallbacks: ["system-ui", "sans-serif"],
     },
-    // Only the wordmark's "&" (Wordmark).
+    // Only the logo's name (Wordmark).
     {
       provider: fontProviders.google(),
-      name: "Plus Jakarta Sans",
-      cssVariable: "--font-jakarta",
-      weights: [800],
+      name: "Literata",
+      cssVariable: "--font-literata",
+      weights: [700],
       styles: ["normal"],
       subsets: ["latin"],
       fallbacks: ["system-ui", "sans-serif"],
@@ -67,6 +67,8 @@ export default defineConfig({
 
   vite: {
     plugins: [tailwindcss()],
+    // Not watched: what builds and screenshot runs write.
+    server: { watch: { ignored: ["**/dist/**", "**/screens/.shots/**", "**/playwright-report/**"] } },
   },
 
   integrations: [

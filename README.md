@@ -12,7 +12,7 @@ built from the Dockside `astro-website-template`, deployed to Cloudflare Workers
 | `npm run check` | Type-check |
 | `npm run build` | Build to `dist/` |
 | `npm run deploy` | Build + deploy to Cloudflare |
-| `npm run test:screens` | A fresh picture of every page on a phone and a wide screen, in `screens/.shots` (builds the site and serves it on port 4390). Git-ignored: screenshots are never committed; they're kept in the gallery artifact |
+| `npm run test:screens` | A fresh picture of every page on a phone and a wide screen, in `screens/.shots` (builds the site and serves it on port 4390). Git-ignored, for checking UI work; never committed or kept |
 
 ## Where things are
 
@@ -22,7 +22,11 @@ built from the Dockside `astro-website-template`, deployed to Cloudflare Workers
 - `src/pages/index.astro`: the home page, one component per section in `src/components/home/`.
   The page follows one trip's life: the map in the hero, one trip's spots, all your trips,
   sharing, costs, then the demo. The nav (`Navigation`) goes to pages, not to sections: a
-  Features menu with the four feature pages, then Blog, Contact, Try the demo and Log in.
+  Features menu with the four feature pages and Blog beside the logo; Log in, Try the demo (an
+  outline button) and Sign up on the right (in a row from 840px wide, a menu button under that).
+  The page's own big buttons say Get Started. The footer (`Footer.astro`) has the logo and a
+  line, three columns (Features; Blog, Changelog and Contact; the app's links), then © with Privacy
+  and Terms.
   - `Hero`: the lake photo, the app on a laptop, a torn-paper edge (`TornEdge`) and the
     departure board across it (`DepartureBoard`: spins up on load, then flips through the demo's
     trips).
@@ -51,14 +55,17 @@ built from the Dockside `astro-website-template`, deployed to Cloudflare Workers
   are folded under "Earlier updates" (date, version, title and summary showing). Each has its own
   address, `/changelog#v1-0`, which opens it. Page: `src/pages/changelog.astro`; helpers:
   `src/lib/changelog.ts`.
+- Pricing (`/pricing`): Free, Plus yearly and Founding member on white cards, then a few questions.
+  The same three cards as the app's `/plan`: change them together. Every button signs up (paying
+  happens in the app). Its prices are placeholders, so it isn't in the nav or footer yet.
 - `src/components/PageHero.astro`: the hero of every page but the home page (feature pages, the
   blog and its posts, Contact, Privacy, Terms, not found): the lake photo behind the nav, the
   title in white, a torn edge into the page. Each page passes its own slice of the photo.
 - `src/components/CTA.astro`: the closing band, with the privacy promise and Get Started.
 - `src/styles/global.css`: the colours, the app's brand (sage, mist, cream, ink, and terracotta `cta`
-  only for the main button and `brand` for the logo's pin and "&") and fonts (Outfit, and Plus Jakarta
-  Sans for the wordmark's "&", self-hosted through `astro.config.mjs`). The name is always
-  `Wordmark`. The icons in `public/` and `og-default.png` are the app's, made there by
+  only for the main button and `brand` for the logo's pin and "&") and fonts (Outfit, and Literata for
+  the logo's name, self-hosted through `astro.config.mjs`). The logo is always `Wordmark` (the
+  app's postcard mark and name, `on` light, dark or a photo). The icons in `public/` and `og-default.png` are the app's, made there by
   `npm run build:brand-images`: copy them over when they change.
 - `src/assets/`: photos and app screenshots, optimized at build time.
 - `screens/`: takes the screenshots (`pages.spec.ts` lists the pages; blog posts are found by
@@ -69,8 +76,6 @@ screenshots are of the app as it is now, light mode, from the demo account.
 
 ## Before launch
 
-- [ ] Domain: set `url` in `site.config.ts` (https://pinsandpostcards.com). The app's addresses
-      (`app.url`, `app.demoUrl`) are already on the domain
 - [ ] Photos are free Unsplash stock for now (hero lake, closing fjord, the five trip cards). Swap
       in your own when you have them
 - [ ] **Review the legal pages.** Privacy and Terms are live and in Google, but
@@ -82,9 +87,5 @@ screenshots are of the app as it is now, light mode, from the demo account.
       change both together when the plans are set
 - [ ] Re-take the app screenshots in `src/assets/` (`app-*.png`, from the demo account, light, its
       demo strip hidden) when the app's look changes
-- [ ] **Nav and footer: decide what each should show, then update them.** Today the nav
-      (`Navigation`) has the Features menu (four feature pages), Blog, Contact, Try the demo, Log in
-      and Get Started; the footer (`Footer.astro`) has the four feature pages, Blog and Changelog
-      above the usual row. Changelog is only in the footer
 - [ ] The template's launch list: the custom domain and `workers_dev: false` are done; left are
       Search Console and analytics

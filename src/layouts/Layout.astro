@@ -31,9 +31,9 @@ const hasAppleIcon = existsSync("public/apple-touch-icon.png");
     <SEO {...seo} />
 
     <Font cssVariable="--font-outfit" preload={[{ weight: "400", style: "normal" }]} />
-    <Font cssVariable="--font-jakarta" />
+    <Font cssVariable="--font-literata" preload={[{ weight: "700", style: "normal" }]} />
 
-    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {hasAppleIcon && <link rel="apple-touch-icon" href="/apple-touch-icon.png" />}
     <link rel="manifest" href="/manifest.webmanifest" />

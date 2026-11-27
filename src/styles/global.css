@@ -3,7 +3,7 @@
 /* Brand: Pins & Postcards, the same as the app (../pinsandpostcards-app). Sage, cream and
    one terracotta: the main button (`cta`, a shade deeper than the brand's #C8553D so
    white text on it is readable) and the logo's pin and "&" (`brand`), nothing else.
-   Outfit for everything; Plus Jakarta Sans only for the wordmark's "&". */
+   Outfit for everything; Literata only for the logo's name (Wordmark). */
 @theme {
   --color-sage: #3f5e57; /* main colour: links, the costs band, second buttons */
   --color-sage-deep: #2f4842;
@@ -34,7 +34,7 @@
   --font-brand: var(--font-outfit);
   --font-headers: var(--font-outfit);
   --font-ui: var(--font-outfit);
-  --font-amp: var(--font-jakarta);
+  --font-logo: var(--font-literata);
 }
 
 /* Force hover to work on all devices (especially laptops with touchscreens) */

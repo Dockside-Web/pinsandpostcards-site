@@ -1,15 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <rect width="100" height="100" rx="22.4" fill="#3F5E57"/>
-  
-    <g transform="translate(53 57) rotate(-8)">
-      <rect x="-24" y="-29" width="48" height="58" fill="#F4F1EA"/>
-      <rect x="-24" y="-29" width="48" height="58" fill="none" stroke="#3F5E57" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="0 6.6"/>
-      
-      <circle cx="6" cy="-6" r="6" fill="#3F5E57"/>
-      
-    </g>
-    <g transform="translate(15 2) scale(0.88)">
-      <path d="M15 1C7.3 1 1 7.3 1 15c0 10.5 14 26 14 26s14-15.5 14-26C29 7.3 22.7 1 15 1z" fill="#C8553D" stroke="#F4F1EA" stroke-width="2.2"/>
-      <circle cx="15" cy="15" r="5.5" fill="#F4F1EA"/>
-    </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Pins &amp; Postcards">
+<rect width="64" height="64" rx="14" fill="#3F5E57"/>
+<svg x="4.48" y="8.92" width="55.04" height="46.16" viewBox="0 6 124 104"><defs>
+<mask id="fv-stamp" maskUnits="userSpaceOnUse" x="80" y="33" width="30" height="32"><rect x="80" y="33" width="30" height="32" fill="#fff"/><circle cx="86" cy="39" r="1.3" fill="#000"/><circle cx="90.25" cy="39" r="1.3" fill="#000"/><circle cx="94.5" cy="39" r="1.3" fill="#000"/><circle cx="98.75" cy="39" r="1.3" fill="#000"/><circle cx="103" cy="39" r="1.3" fill="#000"/><circle cx="86" cy="59" r="1.3" fill="#000"/><circle cx="90.25" cy="59" r="1.3" fill="#000"/><circle cx="94.5" cy="59" r="1.3" fill="#000"/><circle cx="98.75" cy="59" r="1.3" fill="#000"/><circle cx="103" cy="59" r="1.3" fill="#000"/><circle cx="86" cy="43" r="1.3" fill="#000"/><circle cx="86" cy="47" r="1.3" fill="#000"/><circle cx="86" cy="51" r="1.3" fill="#000"/><circle cx="86" cy="55" r="1.3" fill="#000"/><circle cx="103" cy="43" r="1.3" fill="#000"/><circle cx="103" cy="47" r="1.3" fill="#000"/><circle cx="103" cy="51" r="1.3" fill="#000"/><circle cx="103" cy="55" r="1.3" fill="#000"/><rect x="89" y="42" width="11" height="14" rx="1" fill="none" stroke="#4D4D4D" stroke-width="1.3"/></mask>
+<mask id="fv-pin" maskUnits="userSpaceOnUse" x="0" y="0" width="60" height="70"><rect width="60" height="70" fill="#fff"/><circle cx="30" cy="31" r="4.8" fill="#000"/></mask>
+</defs>
+<g transform="rotate(-10 62 62)">
+<rect x="14" y="34" width="94" height="60" rx="8" fill="#F4F1EA" stroke="#F4F1EA" stroke-width="6"/>
+<g transform="translate(3.5 -3.5)"><rect x="86" y="39" width="17" height="20" fill="#7393A7" mask="url(#fv-stamp)"/></g>
+<path d="M26 72 H54 M26 82 H46" fill="none" stroke="#3F5E57" stroke-width="4.5" stroke-linecap="round"/>
+<path d="M40 56 C50 46 61 63 75 53" fill="none" stroke="#C8553D" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 6"/>
+</g>
+<path d="M30 53 C26 47 17.5 40 17.5 31 A12.5 12.5 0 1 1 42.5 31 C42.5 40 34 47 30 53 Z" fill="#C8553D" stroke="#3F5E57" stroke-width="4" stroke-linejoin="round" paint-order="stroke" mask="url(#fv-pin)"/></svg>
 </svg>

@@ -13,6 +13,7 @@ const PAGES: [string, string][] = [
   ["blog", "/blog"],
   ["changelog", "/changelog"],
   ["contact", "/contact"],
+  ["pricing", "/pricing"],
   ["privacy", "/privacy"],
   ["terms", "/terms"],
   ["not-found", "/no-such-page"],
@@ -25,6 +26,9 @@ for (const slug of posts) PAGES.push([`blog-${slug}`, `/blog/${slug}`]);
 
 for (const [name, path] of PAGES) {
   test(name, async ({ page }) => {
+    // Contact's Turnstile widget keeps talking to Cloudflare, so the page never
+    // goes quiet: it's left out, and its box shows empty.
+    await page.route("https://challenges.cloudflare.com/**", (route) => route.abort());
     await page.goto(path);
     await page.evaluate(() => document.fonts.ready);
     // Photos load lazily: load them all now, and wait until each can be drawn.

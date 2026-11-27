@@ -17,24 +17,31 @@ const features = [
   { href: "/split-trip-costs", label: "Split trip costs", text: "Who paid, who owes, in any currency" },
   { href: "/share-travel-tips", label: "Share travel tips", text: "Your best spots in one link" },
 ];
-// "Try the demo" signs the visitor in to the demo, so search engines are asked
-// not to follow it.
-const links: { href: string; label: string; rel?: string }[] = [
-  { href: "/blog", label: "Blog" },
-  { href: "/contact", label: "Contact" },
-  { href: demoUrl, label: "Try the demo", rel: "nofollow" },
-];
+// Left, beside the logo: what to read. Right: the ways into the app. "Try the
+// demo" signs the visitor in to the demo, so search engines are asked not to
+// follow it.
 const here = Astro.url.pathname.replace(/\.html$/, "").replace(/(.)\/$/, "$1");
 ---
 
-<header class:list={["z-30 w-full text-white", overlay ? "absolute inset-x-0 top-0" : "bg-ink"]}>
-  <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 py-4 sm:px-8 md:py-6">
+<!-- Stays at the top. Over a photo it starts on a dark fade, so the white reads;
+     once the page scrolls (or the phone menu opens) it turns solid. -->
+<header
+  class:list={[
+    "z-30 w-full text-white transition-[background-color,box-shadow] duration-300",
+    "data-solid:bg-ink data-solid:shadow-[0_10px_30px_-12px_rgba(0,0,0,0.45)]",
+    overlay ? "fixed inset-x-0 top-0 bg-linear-to-b from-black/55 to-transparent data-solid:from-ink data-solid:to-ink" : "sticky top-0 bg-ink",
+  ]}
+  data-nav
+>
+
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 py-4 sm:px-8 md:py-6 min-[840px]:gap-10">
     <a href="/" class="text-[1.35rem] leading-none no-underline sm:text-2xl md:text-[1.65rem]">
-      <Wordmark light />
+      <Wordmark on={overlay ? "photo" : "dark"} />
     </a>
 
-    <!-- Wide screens: Features (a menu), then the links in a row -->
-    <nav aria-label="Main" class="hidden items-center gap-7 font-ui text-base whitespace-nowrap xl:flex">
+    <!-- Wide screens: Features (a menu) and Blog on the left, the app's links on the right -->
+    <nav aria-label="Main" class="hidden flex-1 items-center justify-between gap-7 font-ui text-base whitespace-nowrap min-[840px]:flex">
+      <div class="flex items-center gap-7">
       <div class="relative" data-features>
         <button
           type="button"
@@ -70,21 +77,21 @@ const here = Astro.url.pathname.replace(/\.html$/, "").replace(/(.)\/$/, "$1");
           }
         </ul>
       </div>
-      {
-        links.map((l) => (
-          <a href={l.href} rel={l.rel} aria-current={here === l.href ? "page" : undefined} class="text-white no-underline hover:text-sage-light aria-[current=page]:text-sage-light">
-            {l.label}
-          </a>
-        ))
-      }
-      <a href={loginUrl} class="text-white no-underline hover:text-sage-light">Log in</a>
-      <Button href={signupUrl} size="sm">Get Started</Button>
+      <a href="/blog" aria-current={here === "/blog" ? "page" : undefined} class="text-white no-underline hover:text-sage-light aria-[current=page]:text-sage-light">
+        Blog
+      </a>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href={loginUrl} class="mr-3 text-white no-underline hover:text-sage-light">Log in</a>
+        <Button href={demoUrl} rel="nofollow" variant="outline" size="sm">Try the demo</Button>
+        <Button href={signupUrl} size="sm">Sign up</Button>
+      </div>
     </nav>
 
     <!-- Phones: a menu button -->
     <button
       type="button"
-      class="-mr-2 flex size-11 items-center justify-center rounded-full text-white hover:bg-white/10 xl:hidden"
+      class="-mr-2 flex size-11 items-center justify-center rounded-full text-white hover:bg-white/10 min-[840px]:hidden"
       aria-expanded="false"
       aria-controls="mobile-menu"
       data-menu-button
@@ -97,7 +104,7 @@ const here = Astro.url.pathname.replace(/\.html$/, "").replace(/(.)\/$/, "$1");
     </button>
   </div>
 
-  <nav id="mobile-menu" aria-label="Main" class="mx-4 mb-4 hidden rounded-2xl bg-ink/95 p-3 font-ui shadow-2xl backdrop-blur xl:hidden" data-menu>
+  <nav id="mobile-menu" aria-label="Main" class="mx-4 mb-4 hidden max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-2xl bg-ink/95 p-3 font-ui shadow-2xl backdrop-blur min-[840px]:hidden" data-menu>
     <p class="px-4 pt-2 pb-1 text-xs font-semibold tracking-[0.14em] text-sage-light">FEATURES</p>
     <ul class="grid border-b border-white/10 pb-2">
       {
@@ -112,25 +119,40 @@ const here = Astro.url.pathname.replace(/\.html$/, "").replace(/(.)\/$/, "$1");
     </ul>
     <ul class="grid pt-2">
       {
-        [...links, { href: loginUrl, label: "Log in" }].map((l) => (
+        [
+          { href: "/blog", label: "Blog" },
+          { href: loginUrl, label: "Log in" },
+        ].map((l) => (
           <li>
-            <a href={l.href} rel={l.rel} class="block rounded-xl px-4 py-3 text-lg text-white no-underline hover:bg-white/10">
+            <a href={l.href} class="block rounded-xl px-4 py-3 text-lg text-white no-underline hover:bg-white/10">
               {l.label}
             </a>
           </li>
         ))
       }
     </ul>
-    <Button href={signupUrl} class="mt-2 w-full" arrow>Get Started</Button>
+    <div class="mt-2 grid grid-cols-2 gap-2">
+      <Button href={demoUrl} rel="nofollow" variant="outline">Try the demo</Button>
+      <Button href={signupUrl}>Sign up</Button>
+    </div>
   </nav>
 </header>
 
 <script>
+  // Solid once the page has scrolled, or while the phone menu is open.
+  const header = document.querySelector<HTMLElement>("[data-nav]");
+  let menuOpen = false;
+  const setSolid = () => header?.toggleAttribute("data-solid", menuOpen || window.scrollY > 24);
+  window.addEventListener("scroll", setSolid, { passive: true });
+  setSolid();
+
   // Phones: the whole menu.
   const button = document.querySelector<HTMLButtonElement>("[data-menu-button]");
   const menu = document.querySelector<HTMLElement>("[data-menu]");
   if (button && menu) {
     const setOpen = (open: boolean) => {
+      menuOpen = open;
+      setSolid();
       button.setAttribute("aria-expanded", String(open));
       menu.classList.toggle("hidden", !open);
       button.querySelector("[data-menu-open]")?.classList.toggle("hidden", open);

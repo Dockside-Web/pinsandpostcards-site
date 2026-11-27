@@ -1,0 +1,114 @@
+---
+// Pricing: the hero every inner page has (PageHero), then the three plans side by
+// side on white cards (Free, Plus yearly, Founding member) and a few questions,
+// then the closing band. The app's /plan page shows the same three cards: change
+// them together. Paying happens in the app, so every button signs up.
+//
+// Not linked from the nav or footer until the prices are decided: these are
+// placeholders (the app keeps its copy in src/lib/paid.ts, PLUS_PRICES).
+import Button from "../components/Button.astro";
+import CTA from "../components/CTA.astro";
+import PageHero from "../components/PageHero.astro";
+import Layout from "../layouts/Layout.astro";
+import { demoUrl, signupUrl } from "../lib/links";
+
+const PRICES = { yearly: "$24", lifetime: "$49" };
+const FREE_COVERS = 5;
+
+const metaDescription =
+  "Pins & Postcards is free for everything it's for: trips, spots, your travel map, splitting costs and sharing. Plus adds map styles, Stats and covers on every trip.";
+
+const tiers = [
+  {
+    name: "Free",
+    price: "$0",
+    per: null,
+    line: "Everything the app is for.",
+    items: ["Trips, spots and destinations", "My World, homes and your wishlist", "Expenses and settling up", "Share links and shared trips", "Import from Google Maps", `Covers on ${FREE_COVERS} trips`],
+    variant: "cta" as const,
+    featured: false,
+  },
+  {
+    name: "Plus, yearly",
+    price: PRICES.yearly,
+    per: "a year",
+    line: "Everything in Free, and:",
+    items: ["Map style: six looks, six pin sets", "Stats: countries, flags, records", "Covers on every trip", "Cancel any time"],
+    variant: "sage" as const,
+    featured: true,
+  },
+  {
+    name: "Founding member",
+    price: PRICES.lifetime,
+    per: "once",
+    line: "Plus, paid once.",
+    items: ["Everything in Plus", "For as long as the app runs", "No renewals"],
+    variant: "sage" as const,
+    featured: false,
+  },
+];
+---
+
+<Layout title="Pricing" description={metaDescription} nav="overlay">
+  <PageHero title="Pricing" lede="There's always a free plan. Plus is for how your maps look and what they tell you." slice="60%" seed={41} />
+
+  <div class="px-4 py-12 sm:px-6 md:py-16 lg:px-8">
+    <div class="mx-auto max-w-6xl">
+      <div class="grid gap-6 lg:grid-cols-3">
+        {
+          tiers.map((tier) => (
+            <section
+              class:list={[
+                "flex flex-col rounded-2xl bg-white px-6 py-8 shadow-[0_24px_50px_-30px_rgba(35,49,61,0.45)] sm:px-8",
+                tier.featured ? "border-2 border-sage" : "border border-line",
+              ]}
+            >
+              <h2 class="font-headers text-2xl font-semibold text-ink">{tier.name}</h2>
+              <p class="mt-3 font-headers text-5xl leading-none font-bold text-ink">
+                {tier.price}
+                {tier.per && <span class="text-base font-medium text-muted"> {tier.per}</span>}
+              </p>
+              <p class="mt-3 text-muted">{tier.line}</p>
+              <ul class="mt-6 mb-8 grid gap-3 text-body">
+                {tier.items.map((item) => (
+                  <li class="flex gap-2.5">
+                    <svg class="mt-1 size-4.5 shrink-0 text-sage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="m5 12 5 5 9-10" />
+                    </svg>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <Button href={signupUrl} variant={tier.variant} size="sm" class="mt-auto self-start">
+                Get Started
+              </Button>
+            </section>
+          ))
+        }
+      </div>
+
+      <div class="mt-14 grid gap-x-12 gap-y-8 md:grid-cols-2">
+        <div>
+          <h2 class="font-headers text-lg font-semibold text-ink">What if I stop paying?</h2>
+          <p class="mt-1 text-body">Your trips, spots and photos stay. Plus's extras switch off.</p>
+        </div>
+        <div>
+          <h2 class="font-headers text-lg font-semibold text-ink">Can I cancel?</h2>
+          <p class="mt-1 text-body">Any time. Plus stays until the end of the year you paid for.</p>
+        </div>
+        <div>
+          <h2 class="font-headers text-lg font-semibold text-ink">Is my data mine?</h2>
+          <p class="mt-1 text-body">Yes. Download all of it from Settings, on any plan.</p>
+        </div>
+        <div>
+          <h2 class="font-headers text-lg font-semibold text-ink">Can I try it first?</h2>
+          <p class="mt-1 text-body">
+            <a href={demoUrl} rel="nofollow" class="text-sage underline underline-offset-4">The demo</a> has everything, Plus included, with no sign-up.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <CTA />
+</Layout>
