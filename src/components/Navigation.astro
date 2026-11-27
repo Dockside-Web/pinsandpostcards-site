@@ -36,7 +36,18 @@ const here = Astro.url.pathname.replace(/\.html$/, "").replace(/(.)\/$/, "$1");
 
   <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 py-4 sm:px-8 md:py-6 min-[840px]:gap-10">
     <a href="/" class="text-[1.35rem] leading-none no-underline sm:text-2xl md:text-[1.65rem]">
-      <Wordmark on={overlay ? "photo" : "dark"} />
+      {/* Over the photo, the all-white logo; once the bar turns solid (data-solid),
+          the footer's dark one. */}
+      {
+        overlay ? (
+          <>
+            <span class="in-data-solid:hidden"><Wordmark on="photo" /></span>
+            <span class="hidden in-data-solid:inline"><Wordmark on="dark" /></span>
+          </>
+        ) : (
+          <Wordmark on="dark" />
+        )
+      }
     </a>
 
     <!-- Wide screens: Features (a menu) and Blog on the left, the app's links on the right -->
