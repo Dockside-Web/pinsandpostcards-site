@@ -37,13 +37,13 @@ const here = Astro.url.pathname.replace(/\.html$/, "").replace(/(.)\/$/, "$1");
   <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 py-4 sm:px-8 md:py-6 min-[840px]:gap-10">
     <a href="/" class="text-[1.35rem] leading-none no-underline sm:text-2xl md:text-[1.65rem]">
       {/* Over the photo, the all-white logo; once the bar turns solid (data-solid),
-          the footer's dark one, fading across as the bar does. Both sit in the same
+          the footer's dark one, fading across. Both sit in the same
           place; screen readers get the name once. */}
       {
         overlay ? (
           <span class="grid">
-            <span class="[grid-area:1/1] transition-opacity duration-300 in-data-solid:opacity-0"><Wordmark on="photo" /></span>
-            <span aria-hidden="true" class="[grid-area:1/1] opacity-0 transition-opacity duration-300 in-data-solid:opacity-100"><Wordmark on="dark" /></span>
+            <span class="[grid-area:1/1] transition-opacity duration-600 in-data-solid:opacity-0"><Wordmark on="photo" /></span>
+            <span aria-hidden="true" class="[grid-area:1/1] opacity-0 transition-opacity duration-600 in-data-solid:opacity-100"><Wordmark on="dark" /></span>
           </span>
         ) : (
           <Wordmark on="dark" />
