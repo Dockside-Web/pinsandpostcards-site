@@ -55,7 +55,7 @@ built from the Dockside `astro-website-template`, deployed to Cloudflare Workers
   are folded under "Earlier updates" (date, version, title and summary showing). Each has its own
   address, `/changelog#v1-0`, which opens it. Page: `src/pages/changelog.astro`; helpers:
   `src/lib/changelog.ts`.
-- Pricing (`/pricing`): Free, Plus yearly and Founding member on white cards, then a few questions.
+- Pricing (`/pricing`, in the nav and footer): Free, First Class yearly and Founding member on white cards, then a few questions. Its prices are placeholders until decided.
   The same three cards as the app's `/plan`: change them together. Every button signs up (paying
   happens in the app). Its prices are placeholders, so it isn't in the nav or footer yet.
 - `src/components/PageHero.astro`: the hero of every page but the home page (feature pages, the

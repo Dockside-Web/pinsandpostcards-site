@@ -1,11 +1,11 @@
 ---
 // Pricing: the hero every inner page has (PageHero), then the three plans side by
-// side on white cards (Free, Plus yearly, Founding member) and a few questions,
+// side on white cards (Free, First Class yearly, Founding member) and a few questions,
 // then the closing band. The app's /plan page shows the same three cards: change
 // them together. Paying happens in the app, so every button signs up.
 //
-// Not linked from the nav or footer until the prices are decided: these are
-// placeholders (the app keeps its copy in src/lib/paid.ts, PLUS_PRICES).
+// In the nav and footer. The prices are placeholders until they're decided (the
+// app keeps its copy in src/lib/paid.ts, FIRST_CLASS_PRICES).
 import Button from "../components/Button.astro";
 import CTA from "../components/CTA.astro";
 import PageHero from "../components/PageHero.astro";
@@ -16,7 +16,7 @@ const PRICES = { yearly: "$24", lifetime: "$49" };
 const FREE_COVERS = 5;
 
 const metaDescription =
-  "Pins & Postcards is free for everything it's for: trips, spots, your travel map, splitting costs and sharing. Plus adds map styles, Stats and covers on every trip.";
+  "Pins & Postcards is free for everything it's for: trips, spots, your travel map, splitting costs and sharing. First Class adds map styles, Stats and covers on every trip.";
 
 const tiers = [
   {
@@ -29,7 +29,7 @@ const tiers = [
     featured: false,
   },
   {
-    name: "Plus, yearly",
+    name: "First Class",
     price: PRICES.yearly,
     per: "a year",
     line: "Everything in Free, and:",
@@ -41,8 +41,8 @@ const tiers = [
     name: "Founding member",
     price: PRICES.lifetime,
     per: "once",
-    line: "Plus, paid once.",
-    items: ["Everything in Plus", "For as long as the app runs", "No renewals"],
+    line: "First Class, paid once.",
+    items: ["Everything in First Class", "For as long as the app runs", "No renewals"],
     variant: "sage" as const,
     featured: false,
   },
@@ -50,7 +50,7 @@ const tiers = [
 ---
 
 <Layout title="Pricing" description={metaDescription} nav="overlay">
-  <PageHero title="Pricing" lede="There's always a free plan. Plus is for how your maps look and what they tell you." slice="60%" seed={41} />
+  <PageHero title="Pricing" lede="Free fills in your map. First Class makes it the one you show everyone." slice="60%" seed={41} />
 
   <div class="px-4 py-12 sm:px-6 md:py-16 lg:px-8">
     <div class="mx-auto max-w-6xl">
@@ -90,11 +90,11 @@ const tiers = [
       <div class="mt-14 grid gap-x-12 gap-y-8 md:grid-cols-2">
         <div>
           <h2 class="font-headers text-lg font-semibold text-ink">What if I stop paying?</h2>
-          <p class="mt-1 text-body">Your trips, spots and photos stay. Plus's extras switch off.</p>
+          <p class="mt-1 text-body">Your trips, spots and photos stay. First Class's extras switch off.</p>
         </div>
         <div>
           <h2 class="font-headers text-lg font-semibold text-ink">Can I cancel?</h2>
-          <p class="mt-1 text-body">Any time. Plus stays until the end of the year you paid for.</p>
+          <p class="mt-1 text-body">Any time. First Class stays until the end of the year you paid for.</p>
         </div>
         <div>
           <h2 class="font-headers text-lg font-semibold text-ink">Is my data mine?</h2>
@@ -103,7 +103,7 @@ const tiers = [
         <div>
           <h2 class="font-headers text-lg font-semibold text-ink">Can I try it first?</h2>
           <p class="mt-1 text-body">
-            <a href={demoUrl} rel="nofollow" class="text-sage underline underline-offset-4">The demo</a> has everything, Plus included, with no sign-up.
+            <a href={demoUrl} rel="nofollow" class="text-sage underline underline-offset-4">The demo</a> has everything, First Class included, with no sign-up.
           </p>
         </div>
       </div>

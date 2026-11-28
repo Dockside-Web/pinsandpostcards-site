@@ -89,6 +89,9 @@ const here = Astro.url.pathname.replace(/\.html$/, "").replace(/(.)\/$/, "$1");
           }
         </ul>
       </div>
+      <a href="/pricing" aria-current={here === "/pricing" ? "page" : undefined} class="text-white no-underline hover:text-sage-light aria-[current=page]:text-sage-light">
+        Pricing
+      </a>
       <a href="/blog" aria-current={here === "/blog" ? "page" : undefined} class="text-white no-underline hover:text-sage-light aria-[current=page]:text-sage-light">
         Blog
       </a>
@@ -132,6 +135,7 @@ const here = Astro.url.pathname.replace(/\.html$/, "").replace(/(.)\/$/, "$1");
     <ul class="grid pt-2">
       {
         [
+          { href: "/pricing", label: "Pricing" },
           { href: "/blog", label: "Blog" },
           { href: loginUrl, label: "Log in" },
         ].map((l) => (
