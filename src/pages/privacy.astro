@@ -1,8 +1,7 @@
 ---
 // Written from what the app does today (see pinsandpostcards-app/README.md and
 // docs/plan.md). Live and in Google, but still to be reviewed before launch.
-// When the app sends email, add the email service under "How we share
-// information". Change "Last updated" whenever this changes.
+// Change "Last updated" whenever this changes.
 import LegalLayout from "../layouts/LegalLayout.astro";
 import { site } from "../site.config";
 
@@ -10,7 +9,7 @@ const metaDescription =
   "What Pins & Postcards keeps about you, who can see it, the services it uses for maps, search and exchange rates, and how to download or delete it.";
 ---
 
-<LegalLayout title="Privacy Policy" description={metaDescription} updated="November 11, 2026">
+<LegalLayout title="Privacy Policy" description={metaDescription} updated="November 29, 2026">
   <div>
     <p>
       {site.legalName} ("we", "us" or "our") runs {site.name}, a private travel journal (the "App"), and this website (the "Site"). This
@@ -27,16 +26,16 @@ const metaDescription =
       <ul>
         <li>Your name and email address</li>
         <li>Your password, stored only as a one-way hash we can't read</li>
-        <li>If you sign in with Google: your name, email and profile photo from Google</li>
-        <li>Your settings: your home currency, your home (a city, state or country) and light or dark</li>
+        <li>If you sign in with Google: your name, email and the address of your profile photo, and the tokens Google issues for that sign-in</li>
+        <li>Your settings: your home currency, your home (a city, state or country, and where it is on the map if search found it) and how your maps look</li>
       </ul>
     </div>
 
     <div>
       <h3>2) What you add</h3>
       <ul>
-        <li>Trips, spots, notes, ratings, homes and past homes, and your wishlist</li>
-        <li>Expenses, who went on a trip (names you type, which needn't be real names) and how costs were split</li>
+        <li>Trips, spots, notes, ratings, homes and past homes, countries you've ticked, and your wishlist</li>
+        <li>Expenses, who went on a trip (names you type, which needn't be real names) how costs were split, and payments between people to settle up</li>
         <li>One cover photo per trip or home, if you add one</li>
       </ul>
       <div class="note">
@@ -58,8 +57,9 @@ const metaDescription =
     <div>
       <h3>4) Usage counts</h3>
       <p>
-        That an account opened the App on a given day, and daily totals (such as how many searches were made). These are counts only: we
-        never look at what anyone wrote or where they went to make them.
+        Daily totals, such as how many searches were made, how often the demo was opened, and how often a limit was reached or something
+        failed. They have no one attached: we don't record which accounts open the App, and the totals never show what anyone wrote or where
+        they went.
       </p>
     </div>
 
@@ -92,6 +92,7 @@ const metaDescription =
     <ul>
       <li>Run the App for you: show your trips, maps, totals and share links</li>
       <li>Keep accounts secure and stop spam and abuse</li>
+      <li>Send you email about your account, such as a link to choose a new password</li>
       <li>Answer you when you write to us</li>
       <li>Understand, in totals, how the App is used, so we can improve it</li>
     </ul>
@@ -125,9 +126,15 @@ const metaDescription =
     <p>The App sets only the cookies it needs to work:</p>
     <ul>
       <li>One that keeps you logged in</li>
-      <li>Small ones that remember light or dark, how you last logged in, and that you've opened the App today</li>
+      <li>Small ones that remember light or dark, and how you last logged in</li>
+      <li>Short-lived ones used while you sign in with Google, and to tell you once if that removed an old password</li>
+      <li>One that holds the link from a password email while you choose a new password, for an hour at most</li>
     </ul>
     <p>None of them are for advertising or follow you to other websites. The Site itself sets no cookies.</p>
+    <p>
+      The App also keeps a few things in the browser tab you have open, such as a list you haven't saved yet and which page you came from.
+      They go when you close the tab.
+    </p>
   </section>
 
   <section>
@@ -139,10 +146,11 @@ const metaDescription =
         <p>Services that help run the App, and only what each needs:</p>
         <ul>
           <li><strong>Cloudflare</strong> hosts the Site, the App, its database and photos, checks that sign-ups and contact form messages come from a person (Turnstile), and provides the analytics above.</li>
-          <li><strong>Photon</strong> (OpenStreetMap) answers place searches. What you type in a search is sent; your account isn't.</li>
-          <li><strong>OpenFreeMap</strong> serves the map tiles your browser shows.</li>
+          <li><strong>Photon</strong> (OpenStreetMap) answers place searches. What you type in a search is sent, and sometimes roughly where your trip is, to find places near it; your account isn't.</li>
+          <li><strong>OpenFreeMap</strong> serves the map tiles your browser shows, so it sees your IP address and which parts of the map you look at.</li>
           <li><strong>Frankfurter</strong> supplies European Central Bank exchange rates. No personal information is sent.</li>
-          <li><strong>Google</strong>, only if you choose to sign in with Google.</li>
+          <li><strong>Resend</strong> delivers the email the App sends you. It gets your email address and that email.</li>
+          <li><strong>Google</strong>, only if you choose to sign in with Google. Your profile photo then loads from Google.</li>
           <li><strong>Basin</strong> receives what you send through the Site's contact form.</li>
         </ul>
       </div>
