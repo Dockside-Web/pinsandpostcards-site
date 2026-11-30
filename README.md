@@ -25,8 +25,8 @@ built from the Dockside `astro-website-template`, deployed to Cloudflare Workers
   Features menu with the four feature pages and Blog beside the logo; Log in, Try the demo (an
   outline button) and Sign up on the right (in a row from 840px wide, a menu button under that).
   The page's own big buttons say Get Started. The footer (`Footer.astro`) has the logo and a
-  line, three columns (Features; Blog, Changelog and Contact; the app's links), then © with Privacy
-  and Terms.
+  line, three columns (Features; Blog, Changelog and Contact; the app's links), then © with Privacy,
+  Terms and Refunds.
   - `Hero`: the lake photo, the app on a laptop, a torn-paper edge (`TornEdge`) and the
     departure board across it (`DepartureBoard`: spins up on load, then flips through the demo's
     trips).
@@ -55,11 +55,11 @@ built from the Dockside `astro-website-template`, deployed to Cloudflare Workers
   are folded under "Earlier updates" (date, version, title and summary showing). Each has its own
   address, `/changelog#v1-0`, which opens it. Page: `src/pages/changelog.astro`; helpers:
   `src/lib/changelog.ts`.
-- Pricing (`/pricing`, in the nav and footer): Free, First Class yearly and Founding member on white cards, then a few questions. Its prices are placeholders until decided.
+- Pricing (`/pricing`, in the nav and footer): Free, Plus yearly and Founding member on white cards, then a few questions.
   The same three cards as the app's `/plan`: change them together. Every button signs up (paying
-  happens in the app). Its prices are placeholders, so it isn't in the nav or footer yet.
+  happens in the app). `FOUNDING_OPEN` in the page shows Founding member: turn it off with the app's.
 - `src/components/PageHero.astro`: the hero of every page but the home page (feature pages, the
-  blog and its posts, Contact, Privacy, Terms, not found): the lake photo behind the nav, the
+  blog and its posts, Contact, Privacy, Terms, Refunds, not found): the lake photo behind the nav, the
   title in white, a torn edge into the page. Each page passes its own slice of the photo.
 - `src/components/CTA.astro`: the closing band, with the privacy promise and Get Started.
 - `src/styles/global.css`: the colours, the app's brand (sage, mist, cream, ink, and terracotta `cta`
@@ -82,9 +82,6 @@ screenshots are of the app as it is now, light mode, from the demo account.
       are written from what the app does today and still need a review. Update "Last updated" on
       any change
 - [ ] Add the email service to Privacy's "How we share information" when the app sends email
-- [ ] What it costs: the note at the foot of `Demo` (always a free plan; everything free while
-      it's new, limits on the free plan later) and Terms' Price section say the same thing:
-      change both together when the plans are set
 - [ ] Re-take the app screenshots in `src/assets/` (`app-*.png`, from the demo account, light, its
       demo strip hidden) when the app's look changes
 - [ ] The template's launch list: the custom domain and `workers_dev: false` are done; left are

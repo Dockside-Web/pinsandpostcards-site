@@ -1,0 +1,50 @@
+---
+// Plus's refunds: Paddle's review of the site asks for this page. Only for
+// Plus: anything else sold later gets its own. Change "Last updated"
+// whenever this changes.
+import LegalLayout from "../layouts/LegalLayout.astro";
+import { site } from "../site.config";
+
+const metaDescription =
+  "Plus refunds for Pins & Postcards: a full refund within 14 days of paying, no questions asked. How to ask, and what happens to your account.";
+---
+
+<LegalLayout title="Refund Policy" description={metaDescription} updated="November 30, 2026">
+  <div>
+    <p>
+      This policy is for Plus, the paid plan of {site.name}, yearly or as a Founding member. Payments are taken by Paddle, our reseller
+      and the seller on your receipt.
+    </p>
+  </div>
+
+  <section>
+    <h2>14 days, no questions</h2>
+    <p>
+      Ask within 14 days of a payment and we'll refund all of it. You don't need a reason. That goes for your first payment, a yearly renewal,
+      and Founding member.
+    </p>
+  </section>
+
+  <section>
+    <h2>How to ask</h2>
+    <ul>
+      <li>Write to us at the address below, from the email on your account, or</li>
+      <li>Ask Paddle at <a href="https://paddle.net" target="_blank" rel="noopener noreferrer">paddle.net</a>, with the email on your receipt</li>
+    </ul>
+    <p>The money goes back the way you paid. How long it takes to show depends on your bank.</p>
+  </section>
+
+  <section>
+    <h2>After a refund</h2>
+    <p>Your Plus plan ends and your account is on the free plan. Your trips, spots, photos and expenses all stay.</p>
+  </section>
+
+  <section>
+    <h2>After 14 days</h2>
+    <p>
+      Payments aren't refunded after 14 days, unless you were charged by mistake or the law where you live says otherwise. You can cancel a
+      yearly plan any time: you keep Plus until the end of the year you paid for, and you aren't charged again.
+    </p>
+    <p>Nothing here takes away rights you have by law.</p>
+  </section>
+</LegalLayout>

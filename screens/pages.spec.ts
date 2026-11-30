@@ -16,6 +16,7 @@ const PAGES: [string, string][] = [
   ["pricing", "/pricing"],
   ["privacy", "/privacy"],
   ["terms", "/terms"],
+  ["refunds", "/refunds"],
   ["not-found", "/no-such-page"],
 ];
 

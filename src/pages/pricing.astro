@@ -1,22 +1,25 @@
 ---
 // Pricing: the hero every inner page has (PageHero), then the three plans side by
-// side on white cards (Free, First Class yearly, Founding member) and a few questions,
+// side on white cards (Free, Plus yearly, Founding member) and a few questions,
 // then the closing band. The app's /plan page shows the same three cards: change
 // them together. Paying happens in the app, so every button signs up.
 //
-// In the nav and footer. The prices are placeholders until they're decided (the
-// app keeps its copy in src/lib/paid.ts, FIRST_CLASS_PRICES).
+// In the nav and footer. The app keeps its own copy of the prices in src/lib/paid.ts
+// (PLUS_PRICES).
 import Button from "../components/Button.astro";
 import CTA from "../components/CTA.astro";
 import PageHero from "../components/PageHero.astro";
 import Layout from "../layouts/Layout.astro";
 import { demoUrl, signupUrl } from "../lib/links";
 
-const PRICES = { yearly: "$24", lifetime: "$49" };
+const PRICES = { yearly: "$14", lifetime: "$35" };
 const FREE_COVERS = 5;
+// Whether Founding member is offered: turned off here together with the app's
+// FOUNDING_OPEN (its wrangler.jsonc).
+const FOUNDING_OPEN = true;
 
 const metaDescription =
-  "Pins & Postcards is free for everything it's for: trips, spots, your travel map, splitting costs and sharing. First Class adds map styles, Stats and covers on every trip.";
+  "Pins & Postcards is free for everything it's for: trips, spots, your travel map, splitting costs and sharing. The Plus plan adds map styles, Stats and covers on every trip.";
 
 const tiers = [
   {
@@ -29,7 +32,7 @@ const tiers = [
     featured: false,
   },
   {
-    name: "First Class",
+    name: "Plus",
     price: PRICES.yearly,
     per: "a year",
     line: "Everything in Free, and:",
@@ -41,22 +44,23 @@ const tiers = [
     name: "Founding member",
     price: PRICES.lifetime,
     per: "once",
-    line: "First Class, paid once.",
-    items: ["Everything in First Class", "For as long as the app runs", "No renewals"],
+    line: "Plus, paid once.",
+    items: ["Everything in Plus", "For as long as the app runs", "No renewals"],
     variant: "sage" as const,
     featured: false,
   },
 ];
+const offered = tiers.filter((tier) => FOUNDING_OPEN || tier.name !== "Founding member");
 ---
 
 <Layout title="Pricing" description={metaDescription} nav="overlay">
-  <PageHero title="Pricing" lede="Free fills in your map. First Class makes it the one you show everyone." slice="60%" seed={41} />
+  <PageHero title="Pricing" lede="Free fills in your map. The Plus plan makes it the one you show everyone." slice="60%" seed={41} />
 
   <div class="px-4 py-12 sm:px-6 md:py-16 lg:px-8">
     <div class="mx-auto max-w-6xl">
-      <div class="grid gap-6 lg:grid-cols-3">
+      <div class:list={["grid gap-6", FOUNDING_OPEN ? "lg:grid-cols-3" : "lg:grid-cols-2"]}>
         {
-          tiers.map((tier) => (
+          offered.map((tier) => (
             <section
               class:list={[
                 "flex flex-col rounded-2xl bg-white px-6 py-8 shadow-[0_24px_50px_-30px_rgba(35,49,61,0.45)] sm:px-8",
@@ -90,11 +94,11 @@ const tiers = [
       <div class="mt-14 grid gap-x-12 gap-y-8 md:grid-cols-2">
         <div>
           <h2 class="font-headers text-lg font-semibold text-ink">What if I stop paying?</h2>
-          <p class="mt-1 text-body">Your trips, spots and photos stay. First Class's extras switch off.</p>
+          <p class="mt-1 text-body">Your trips, spots and photos stay. The Plus extras switch off.</p>
         </div>
         <div>
           <h2 class="font-headers text-lg font-semibold text-ink">Can I cancel?</h2>
-          <p class="mt-1 text-body">Any time. First Class stays until the end of the year you paid for.</p>
+          <p class="mt-1 text-body">Any time. You keep Plus until the end of the year you paid for.</p>
         </div>
         <div>
           <h2 class="font-headers text-lg font-semibold text-ink">Is my data mine?</h2>
@@ -103,7 +107,7 @@ const tiers = [
         <div>
           <h2 class="font-headers text-lg font-semibold text-ink">Can I try it first?</h2>
           <p class="mt-1 text-body">
-            <a href={demoUrl} rel="nofollow" class="text-sage underline underline-offset-4">The demo</a> has everything, First Class included, with no sign-up.
+            <a href={demoUrl} rel="nofollow" class="text-sage underline underline-offset-4">The demo</a> has everything, Plus included, with no sign-up.
           </p>
         </div>
       </div>
