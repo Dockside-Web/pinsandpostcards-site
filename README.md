@@ -17,7 +17,7 @@ built from the Dockside `astro-website-template`, deployed to Cloudflare Workers
 ## Where things are
 
 - `src/site.config.ts`: name, description, SEO, and `app.url` (where every app link goes).
-- `src/lib/links.ts`: the links into the app. "Try the demo" goes to the demo's own address
+- `src/lib/links.ts`: the links into the app (under `npm run dev`, the one on this computer). "Try the demo" goes to the demo's own address
   (`app.demoUrl`, demo.pinsandpostcards.com), which signs the visitor in to the read-only demo account.
 - `src/pages/index.astro`: the home page, one component per section in `src/components/home/`.
   The page follows one trip's life: the map in the hero, one trip's spots, all your trips,
@@ -56,8 +56,12 @@ built from the Dockside `astro-website-template`, deployed to Cloudflare Workers
   address, `/changelog#v1-0`, which opens it. Page: `src/pages/changelog.astro`; helpers:
   `src/lib/changelog.ts`.
 - Pricing (`/pricing`, in the nav and footer): Free, Plus yearly and Founding member on white cards, then a few questions.
-  The same three cards as the app's `/plan`: change them together. Every button signs up (paying
-  happens in the app). `FOUNDING_OPEN` in the page shows Founding member: turn it off with the app's.
+  The same three cards as the app's `/plan`: change them together. Free's button signs up; the paid ones
+  sign up or log in, then go straight on to pay (the app's `/plan?buy=`, then Checkout). `FOUNDING_OPEN` in the page shows Founding member: turn it off with the app's.
+- Checkout (`/checkout`): only for paying, where the app's Plans page sends people (`?_ptxn=`) and back. Paddle's
+  form opens over it; its live client-side token (public) is `app.paddleToken` in `src/site.config.ts`, its sandbox
+  one `PUBLIC_PADDLE_SANDBOX_TOKEN` in `.env`, put there by the app's `npm run paddle:sandbox`. Not in Google or
+  linked anywhere. Tests: `screens/checkout.spec.ts`.
 - `src/components/PageHero.astro`: the hero of every page but the home page (feature pages, the
   blog and its posts, Contact, Privacy, Terms, Refunds, not found): the lake photo behind the nav, the
   title in white, a torn edge into the page. Each page passes its own slice of the photo.

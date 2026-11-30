@@ -110,6 +110,8 @@ export const site = {
     url: "https://app.pinsandpostcards.com",
     // The read-only demo's own address (the same app, on its own host).
     demoUrl: "https://demo.pinsandpostcards.com",
+    // Paddle's live client-side token (public by design), for Checkout.
+    paddleToken: "live_e79f2956ae9290a4b4ef05c4aa9",
   },
 
   // Rarely changed

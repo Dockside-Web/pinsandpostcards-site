@@ -2,17 +2,16 @@
 // Pricing: the hero every inner page has (PageHero), then the three plans side by
 // side on white cards (Free, Plus yearly, Founding member) and a few questions,
 // then the closing band. The app's /plan page shows the same three cards: change
-// them together. Paying happens in the app, so every button signs up.
+// them together. Free's button signs up; the others sign up or log in, then go straight on to pay.
 //
-// In the nav and footer. The app keeps its own copy of the prices in src/lib/paid.ts
-// (PLUS_PRICES).
+// In the nav and footer. Its prices are src/lib/prices.ts.
 import Button from "../components/Button.astro";
 import CTA from "../components/CTA.astro";
 import PageHero from "../components/PageHero.astro";
 import Layout from "../layouts/Layout.astro";
-import { demoUrl, signupUrl } from "../lib/links";
+import { buyUrl, demoUrl, signupUrl } from "../lib/links";
+import { PRICES } from "../lib/prices";
 
-const PRICES = { yearly: "$14", lifetime: "$35" };
 const FREE_COVERS = 5;
 // Whether Founding member is offered: turned off here together with the app's
 // FOUNDING_OPEN (its wrangler.jsonc).
@@ -28,7 +27,8 @@ const tiers = [
     per: null,
     line: "Everything the app is for.",
     items: ["Trips, spots and destinations", "My World, homes and your wishlist", "Expenses and settling up", "Share links and shared trips", "Import from Google Maps", `Covers on ${FREE_COVERS} trips`],
-    variant: "cta" as const,
+    variant: "sage" as const,
+    button: { label: "Get Started", href: signupUrl },
     featured: false,
   },
   {
@@ -36,8 +36,9 @@ const tiers = [
     price: PRICES.yearly,
     per: "a year",
     line: "Everything in Free, and:",
-    items: ["Map style: six looks, six pin sets", "Stats: countries, flags, records", "Covers on every trip", "Cancel any time"],
-    variant: "sage" as const,
+    items: ["Map style: five looks, six pin sets", "Stats: countries, flags, records", "Covers on every trip", "Cancel any time"],
+    variant: "cta" as const,
+    button: { label: "Get Plus", href: buyUrl("yearly") },
     featured: true,
   },
   {
@@ -46,7 +47,8 @@ const tiers = [
     per: "once",
     line: "Plus, paid once.",
     items: ["Everything in Plus", "For as long as the app runs", "No renewals"],
-    variant: "sage" as const,
+    variant: "cta" as const,
+    button: { label: "Become a Founding member", href: buyUrl("lifetime") },
     featured: false,
   },
 ];
@@ -83,8 +85,8 @@ const offered = tiers.filter((tier) => FOUNDING_OPEN || tier.name !== "Founding 
                   </li>
                 ))}
               </ul>
-              <Button href={signupUrl} variant={tier.variant} size="sm" class="mt-auto self-start">
-                Get Started
+              <Button href={tier.button.href} variant={tier.variant} size="sm" rel="nofollow" class="mt-auto self-start">
+                {tier.button.label}
               </Button>
             </section>
           ))

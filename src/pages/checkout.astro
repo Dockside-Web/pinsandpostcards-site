@@ -1,0 +1,149 @@
+---
+// Where the app's Plans page sends someone to pay (?_ptxn= is the purchase its
+// server made, &plan= which card it was), and where Paddle's own emails lead to
+// fix a payment. Paddle's form opens over it by itself. It's here, not in the app,
+// because Paddle reviews the address and the app is behind a login. Nothing can be
+// bought without a purchase from the app, and only Paddle's message to the app
+// turns Plus on, so nothing here needs to be trusted.
+//
+// A page for paying only: the app's look, no menu, no footer, nothing to sign up
+// for. Not in Google, and no analytics, as its address names a purchase.
+import "../styles/global.css";
+import { Font } from "astro:assets";
+import Wordmark from "../components/Wordmark.astro";
+import { appUrl } from "../lib/links";
+import { PRICES } from "../lib/prices";
+import { site } from "../site.config";
+
+// Under `astro dev`, the app on this computer and Paddle's sandbox (its token in
+// .env, put there by the app's `npm run paddle:sandbox`).
+const app = appUrl;
+const token = import.meta.env.DEV ? (import.meta.env.PUBLIC_PADDLE_SANDBOX_TOKEN ?? "") : site.app.paddleToken;
+const button = "inline-flex min-h-12 cursor-pointer items-center justify-center rounded-full px-7 font-ui font-semibold";
+---
+
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Checkout | {site.name}</title>
+    <Font cssVariable="--font-outfit" preload={[{ weight: "400", style: "normal" }]} />
+    <Font cssVariable="--font-literata" preload={[{ weight: "700", style: "normal" }]} />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="min-h-screen bg-cream text-lg leading-relaxed antialiased">
+    <main class="mx-auto max-w-md px-5 pt-10 pb-20 md:pt-16" data-checkout data-token={token} data-app={app}>
+      <div class="text-[1.6rem] leading-none"><Wordmark /></div>
+
+      <section class="mt-10 rounded-2xl border border-line bg-white px-6 py-8 sm:px-8" data-paying hidden>
+        <h1 class="font-headers text-2xl font-semibold text-ink" data-name>Pins &amp; Postcards Plus</h1>
+        <p class="mt-2 font-headers text-4xl leading-none font-bold text-ink" data-price="yearly" hidden>
+          {PRICES.yearly}<span class="text-base font-medium text-muted"> a year</span>
+        </p>
+        <p class="mt-2 font-headers text-4xl leading-none font-bold text-ink" data-price="lifetime" hidden>
+          {PRICES.lifetime}<span class="text-base font-medium text-muted"> once</span>
+        </p>
+        <p class="mt-4 text-body" role="status" data-status>Opening the payment form…</p>
+        <div class="mt-6 flex flex-wrap gap-3" data-buttons hidden>
+          <button type="button" class:list={[button, "bg-cta text-white hover:bg-cta-deep"]} data-open>Pay</button>
+          <a href={`${app}/plan`} class:list={[button, "border border-line text-ink no-underline"]}>Back to Plans</a>
+        </div>
+      </section>
+
+      <section class="mt-10 rounded-2xl border border-line bg-white px-6 py-8 sm:px-8" data-nothing>
+        <h1 class="font-headers text-2xl font-semibold text-ink">Nothing to pay here</h1>
+        <p class="mt-2 text-body">
+          Choose a plan in the app first. <a href={`${app}/plan`} class="text-sage underline underline-offset-4">Go to Plans</a>
+        </p>
+        <noscript><p class="mt-2 text-body">Paying needs JavaScript.</p></noscript>
+      </section>
+    </main>
+
+    <script>
+      type PaddleJs = {
+        Environment: { set(name: "sandbox"): void };
+        Initialize(options: { token: string; eventCallback(event: { name?: string }): void }): void;
+        Checkout: { open(options: object): void };
+      };
+
+      const page = document.querySelector<HTMLElement>("[data-checkout]")!;
+      const { token = "", app = "" } = page.dataset;
+      const params = new URLSearchParams(location.search);
+      const transactionId = params.get("_ptxn") ?? params.get("purchase") ?? "";
+      // Paddle's script opens _ptxn by itself, so the form would open twice: renamed in
+      // the address before it loads, and kept there for a refresh.
+      if (params.has("_ptxn")) {
+        params.delete("_ptxn");
+        params.set("purchase", transactionId);
+        history.replaceState(history.state, "", `${location.pathname}?${params}`);
+      }
+      const plan = params.get("plan");
+      const part = (name: string) => page.querySelector<HTMLElement>(`[data-${name}]`)!;
+
+      let ready: Promise<PaddleJs> | null = null;
+      let paid = false;
+
+      function say(text: string, buttons: boolean) {
+        part("status").textContent = text;
+        part("buttons").hidden = !buttons;
+      }
+
+      function load() {
+        ready ??= new Promise<PaddleJs>((resolve, reject) => {
+          const script = document.createElement("script");
+          script.src = "https://cdn.paddle.com/paddle/v2/paddle.js";
+          script.onload = () => {
+            const paddle = (window as unknown as { Paddle: PaddleJs }).Paddle;
+            // A sandbox token only ever goes to the sandbox, and a live one never does.
+            if (token.startsWith("test_")) paddle.Environment.set("sandbox");
+            paddle.Initialize({
+              token,
+              eventCallback: ({ name }) => {
+                if (name === "checkout.completed") {
+                  paid = true;
+                  say("Thank you. Taking you back…", false);
+                  // The app waits for Paddle's message and says when Plus is on.
+                  location.replace(`${app}/plan?paid`);
+                }
+                if (name === "checkout.closed" && !paid) say("Nothing was charged.", true);
+              },
+            });
+            resolve(paddle);
+          };
+          script.onerror = () => {
+            script.remove();
+            ready = null;
+            reject(new Error("Paddle's script didn't load."));
+          };
+          document.head.appendChild(script);
+        });
+        return ready;
+      }
+
+      async function open() {
+        say("Opening the payment form…", false);
+        try {
+          const paddle = await load();
+          // The email is the account's: the app's server set it.
+          paddle.Checkout.open({ transactionId, settings: { displayMode: "overlay", variant: "one-page", theme: "light", allowLogout: false, showAddDiscounts: false } });
+        } catch {
+          say("The payment form didn't load. Try again.", true);
+        }
+      }
+
+      if (/^txn_\w+$/.test(transactionId) && token) {
+        part("nothing").hidden = true;
+        part("paying").hidden = false;
+        if (plan === "yearly" || plan === "lifetime") {
+          part("name").textContent = plan === "yearly" ? "Plus, yearly" : "Founding member";
+          page.querySelector<HTMLElement>(`[data-price="${plan}"]`)!.hidden = false;
+        }
+        part("open").addEventListener("click", () => void open());
+        void open();
+      }
+    </script>
+  </body>
+</html>
