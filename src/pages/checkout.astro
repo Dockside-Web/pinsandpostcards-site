@@ -128,7 +128,7 @@ const button = "inline-flex min-h-12 cursor-pointer items-center justify-center 
         try {
           const paddle = await load();
           // The email is the account's: the app's server set it.
-          paddle.Checkout.open({ transactionId, settings: { displayMode: "overlay", variant: "one-page", theme: "light", allowLogout: false, showAddDiscounts: false } });
+          paddle.Checkout.open({ transactionId, settings: { displayMode: "overlay", variant: "one-page", theme: "light", allowLogout: false, showAddDiscounts: true } });
         } catch {
           say("The payment form didn't load. Try again.", true);
         }
