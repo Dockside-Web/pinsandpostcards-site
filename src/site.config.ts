@@ -1,5 +1,5 @@
 // ============================================================================
-// SITE CONFIG - FILL THIS IN FOR EVERY NEW CLIENT
+// SITE CONFIG
 // ----------------------------------------------------------------------------
 // All SEO info lives here: <title>, meta tags, social share tags, structured
 // data (JSON-LD), robots.txt, sitemap, web manifest and the contact form.
@@ -12,56 +12,39 @@ export const site = {
   // REQUIRED
   // ---------------------------------------------------------------------------
 
-  // Business name as it should appear in Google. e.g. "Sweet Caroline Seaport"
+  // The name as it should appear in Google.
   name: "Pins & Postcards",
   // Short phrase used in the homepage title: "Name | Tagline"
   tagline: "Your Travels, Beautifully Mapped",
   // Fallback meta description if a page doesn't pass one. 140-160 characters.
   description:
     "A private travel journal built around a map: remember where you've been, keep every place you loved, and share the best of any trip in one link.",
-  // Production URL with https:// and no trailing slash. e.g. "https://example.com"
+  // Production URL with https:// and no trailing slash.
   url: "https://pinsandpostcards.com",
 
   // ---------------------------------------------------------------------------
   // OPTIONAL - BRANDING
   // ---------------------------------------------------------------------------
 
-  // Full legal name for the copyright/schema. e.g. "Sweet Caroline Seaport, LLC"
+  // Full legal name for the copyright/schema.
   legalName: "Dockside Web Solutions, LLC",
-  // Mobile browser bar color + manifest. Usually the main brand color. e.g. "#1e40af"
+  // Mobile browser bar color + manifest.
   themeColor: "#3f5e57",
   // Social share image in /public, 1200x630.
   ogImage: "/og-default.png",
   ogImageAlt: "Pins & Postcards: the logo, the name on a tilted cream card, on sage.",
-  // Square logo in /public, used by Google. e.g. "/logo.png"
+  // Square logo in /public, used by Google.
   logo: "/icon-512.png",
 
   // ---------------------------------------------------------------------------
-  // OPTIONAL - BUSINESS INFO (Google structured data / local SEO)
+  // BUSINESS INFO (Google structured data)
   // ---------------------------------------------------------------------------
 
   business: {
-    // Most specific schema.org type that fits: "Restaurant", "Plumber",
-    // "LodgingBusiness", "Dentist"... List: https://schema.org/LocalBusiness
+    // Its schema.org type.
     type: "Organization",
-    phone: "", // e.g. "+1-305-555-1234"
     // Shown on Privacy, Terms and in the footer as the way to reach us.
     email: "riley@docksideweb.com",
-    address: {
-      street: "",
-      city: "",
-      region: "", // state, e.g. "FL"
-      postalCode: "",
-      country: "US",
-    },
-    // Google Maps: right-click the pin to copy. e.g. { lat: 24.55, lng: -81.78 }
-    geo: null as { lat: number; lng: number } | null,
-    // Google Maps / Business Profile link
-    mapUrl: "",
-    // 24h format. e.g. { days: ["Monday", "Tuesday"], opens: "09:00", closes: "17:00" }
-    hours: [] as { days: string[]; opens: string; closes: string }[],
-    priceRange: "", // e.g. "$$"
-    areaServed: [] as string[], // e.g. ["Key West", "Monroe County"]
   },
 
   // Full profile URLs. Google uses these to connect the profiles to the business.

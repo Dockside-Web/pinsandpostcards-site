@@ -85,7 +85,6 @@ screenshots are of the app as it is now, light mode, from the demo account.
 - [ ] **Review the legal pages.** Privacy and Terms are live and in Google, but
       are written from what the app does today and still need a review. Update "Last updated" on
       any change
-- [ ] Add the email service to Privacy's "How we share information" when the app sends email
 - [ ] Re-take the app screenshots in `src/assets/` (`app-*.png`, from the demo account, light, its
       demo strip hidden) when the app's look changes
 - [ ] The template's launch list: the custom domain and `workers_dev: false` are done; left are

@@ -29,19 +29,7 @@ export default defineConfig({
   // Prefetch links on hover for near-instant page loads.
   prefetch: { prefetchAll: true, defaultStrategy: "hover" },
 
-  // FONTS - add the client's fonts here. They're downloaded at build time and
-  // self-hosted. Then: add a <Font> tag in src/layouts/Layout.astro and set
-  // --font-brand / --font-headers in src/styles/global.css. Example:
-  //
-  // {
-  //   provider: fontProviders.google(),
-  //   name: "Source Sans 3",
-  //   cssVariable: "--font-body",
-  //   weights: [400, 600, 700],
-  //   styles: ["normal"],
-  //   subsets: ["latin"],
-  //   fallbacks: ["system-ui", "sans-serif"],
-  // },
+  // Downloaded at build time and self-hosted.
   fonts: [
     // The brand's (the same as the app's): Outfit for everything, no italic.
     {

@@ -19,9 +19,6 @@ const clean = (obj: Record<string, unknown>) =>
     Object.entries(obj).filter(([, v]) => v !== "" && v != null && !(Array.isArray(v) && v.length === 0)),
   );
 
-const { address } = business;
-const hasAddress = Boolean(address.street && address.city);
-
 const businessSchema = clean({
   "@type": business.type,
   "@id": businessId,
@@ -31,29 +28,8 @@ const businessSchema = clean({
   url: siteURL,
   logo: toURL(site.logo),
   image: toURL(site.ogImage),
-  telephone: business.phone,
   email: business.email,
-  priceRange: business.priceRange,
-  hasMap: business.mapUrl,
   sameAs: Object.values(site.social).filter(Boolean),
-  areaServed: business.areaServed,
-  address: hasAddress
-    ? clean({
-        "@type": "PostalAddress",
-        streetAddress: address.street,
-        addressLocality: address.city,
-        addressRegion: address.region,
-        postalCode: address.postalCode,
-        addressCountry: address.country,
-      })
-    : null,
-  geo: business.geo ? { "@type": "GeoCoordinates", latitude: business.geo.lat, longitude: business.geo.lng } : null,
-  openingHoursSpecification: business.hours.map((h) => ({
-    "@type": "OpeningHoursSpecification",
-    dayOfWeek: h.days,
-    opens: h.opens,
-    closes: h.closes,
-  })),
 });
 
 const websiteSchema = clean({

@@ -22,13 +22,7 @@
 
   /* App colours, for the hand-drawn app screens (the app's own tokens) */
   --color-app-paper: #f4f1ea;
-  --color-app-line: #e0dbd0;
-  --color-app-muted: #5a6762;
-  --color-app-star: #e0a826;
   --color-app-eat: #a64f2c;
-  --color-app-see: #666b3a;
-  --color-app-drink: #7c4d5e;
-  --color-app-shop: #5f5a94;
   --color-app-sage: #3f5e57;
 
   --font-brand: var(--font-outfit);

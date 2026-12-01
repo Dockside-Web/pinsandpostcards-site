@@ -14,18 +14,13 @@ interface Props {
   description: string;
   // e.g. "November 11, 2026"
   updated: string;
-  // true keeps the page out of Google.
-  noindex?: boolean;
-  // Which slice of the hero's photo, and which tear (see PageHero).
-  slice?: string;
-  seed?: number;
 }
-const { title, description, updated, noindex = false, slice = "38%", seed = 43 } = Astro.props;
+const { title, description, updated } = Astro.props;
 const { email } = site.business;
 ---
 
-<Layout title={title} description={description} noindex={noindex} nav="overlay">
-  <PageHero title={title} lede={site.legalName} slice={slice} seed={seed} />
+<Layout title={title} description={description} nav="overlay">
+  <PageHero title={title} lede={site.legalName} slice="38%" seed={43} />
   <div class="px-4 py-12 sm:px-6 md:py-16 lg:px-8">
     <div class="legal mx-auto max-w-4xl overflow-hidden rounded-2xl bg-white shadow-[0_24px_50px_-30px_rgba(35,49,61,0.45)]">
       <div class="space-y-10 px-6 py-8 sm:px-10 sm:py-10">

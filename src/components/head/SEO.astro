@@ -1,7 +1,5 @@
 ---
 import { site } from "../../site.config";
-import { shareImage } from "../../lib/blog";
-import defaultPhoto from "../../assets/hero-lake-calm.jpg";
 
 export interface Props {
   // Page name, e.g. "About". Leave empty on the homepage.
@@ -41,9 +39,7 @@ const fullTitle = (title ? [title, site.name] : [site.name, site.tagline]).filte
 const base = Astro.site ?? Astro.url;
 const path = Astro.url.pathname.replace(/\.html$/, "").replace(/\/index$/, "").replace(/(.)\/$/, "$1");
 const canonicalURL = new URL(path || "/", base).href;
-// With no image set anywhere, the home page's lake photo cropped to 1200 × 630.
-const imageURL = new URL(image || (await shareImage(defaultPhoto)), base).href;
-const imageDescription = image ? imageAlt : "A calm lake below misty mountains";
+const imageURL = new URL(image, base).href;
 ---
 
 {/* Primary */}
@@ -60,27 +56,21 @@ const imageDescription = image ? imageAlt : "A calm lake below misty mountains";
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:title" content={fullTitle} />
 {description && <meta property="og:description" content={description} />}
-{
-  imageURL && (
-    <>
-      <meta property="og:image" content={imageURL} />
-      <meta property="og:image:width" content="1200" />
-      <meta property="og:image:height" content="630" />
-      {imageDescription && <meta property="og:image:alt" content={imageDescription} />}
-    </>
-  )
-}
+<meta property="og:image" content={imageURL} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={imageAlt} />
 
 {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
 {modifiedTime && <meta property="article:modified_time" content={modifiedTime.toISOString()} />}
 {author && <meta name="author" content={author} />}
 
 {/* Twitter / X */}
-<meta name="twitter:card" content={imageURL ? "summary_large_image" : "summary"} />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={fullTitle} />
 {description && <meta name="twitter:description" content={description} />}
-{imageURL && <meta name="twitter:image" content={imageURL} />}
-{imageDescription && <meta name="twitter:image:alt" content={imageDescription} />}
+<meta name="twitter:image" content={imageURL} />
+<meta name="twitter:image:alt" content={imageAlt} />
 
 {/* Search console verification */}
 {site.verification.google && <meta name="google-site-verification" content={site.verification.google} />}
