@@ -62,6 +62,7 @@ built from the Dockside `astro-website-template`, deployed to Cloudflare Workers
   form opens over it; its live client-side token (public) is `app.paddleToken` in `src/site.config.ts`, its sandbox
   one `PUBLIC_PADDLE_SANDBOX_TOKEN` in `.env`, put there by the app's `npm run paddle:sandbox`. Not in Google or
   linked anywhere. Tests: `screens/checkout.spec.ts`.
+- Legal pages (`privacy.astro`, `terms.astro`, `refunds.astro`): update "Last updated" on any change.
 - `src/components/PageHero.astro`: the hero of every page but the home page (feature pages, the
   blog and its posts, Contact, Privacy, Terms, Refunds, not found): the lake photo behind the nav, the
   title in white, a torn edge into the page. Each page passes its own slice of the photo.
@@ -82,10 +83,5 @@ screenshots are of the app as it is now, light mode, from the demo account.
 
 - [ ] Photos are free Unsplash stock for now (hero lake, closing fjord, the five trip cards). Swap
       in your own when you have them
-- [ ] **Review the legal pages.** Privacy and Terms are live and in Google, but
-      are written from what the app does today and still need a review. Update "Last updated" on
-      any change
 - [ ] Re-take the app screenshots in `src/assets/` (`app-*.png`, from the demo account, light, its
       demo strip hidden) when the app's look changes
-- [ ] The template's launch list: the custom domain and `workers_dev: false` are done; left are
-      Search Console and analytics

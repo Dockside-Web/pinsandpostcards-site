@@ -10,3 +10,8 @@
 # Astro's hashed build files never change, so cache them forever.
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Not changed on the way, so Cloudflare adds no Web Analytics script: its address
+# names a purchase.
+/checkout
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
