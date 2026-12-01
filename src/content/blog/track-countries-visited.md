@@ -36,7 +36,7 @@ If you only want the number, a note on your phone is fine. If you want to rememb
 
 That's how [the countries visited tracker](/countries-visited) in Pins & Postcards works: add a trip and its country is ticked for you, and anything you've been to without a trip to show for it can be ticked by hand.
 
-![My World in the app: a map with every country visited shaded green, numbered pins on the cities, and 10 countries, 5 US states, 18 cities and 4 continents counted at the top](../../assets/app-my-world.png)
+![My World in the app: a map with every country visited shaded green, numbered pins on the cities, and 28 countries, 24 US states, 60 cities and 6 continents counted at the top](../../assets/app-my-world.png)
 
 ## Rebuild the past from what you already have
 

@@ -72,7 +72,8 @@ built from the Dockside `astro-website-template`, deployed to Cloudflare Workers
   the logo's name, self-hosted through `astro.config.mjs`). The logo is always `Wordmark` (the
   app's postcard mark and name, `on` light, dark or a photo). The icons in `public/` and `og-default.png` are the app's, made there by
   `npm run build:brand-images`: copy them over when they change.
-- `src/assets/`: photos and app screenshots, optimized at build time.
+- `src/assets/`: photos and app screenshots, optimized at build time. Screenshots (`app-*.png`) are from the demo account,
+  light, its demo strip hidden: retake them when the app's look changes, and the figures in their descriptions with them.
 - `screens/`: takes the screenshots (`pages.spec.ts` lists the pages; blog posts are found by
   themselves). A new page goes in its list. The pictures are never committed.
 
@@ -83,5 +84,3 @@ screenshots are of the app as it is now, light mode, from the demo account.
 
 - [ ] Photos are free Unsplash stock for now (hero lake, closing fjord, the five trip cards). Swap
       in your own when you have them
-- [ ] Re-take the app screenshots in `src/assets/` (`app-*.png`, from the demo account, light, its
-      demo strip hidden) when the app's look changes

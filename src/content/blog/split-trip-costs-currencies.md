@@ -60,6 +60,6 @@ With more people and more expenses the arithmetic gets harder, but the idea's th
 
 You can do all of this in a spreadsheet. If you'd rather not, [the trip expense splitter](/split-trip-costs) in Pins & Postcards does it inside the trip itself: log each expense in any currency, split it equally, by shares, by percentages or item by item, and it works out the fewest payments to settle. Friends don't need an account to be part of the split, and each person sees the totals in their own currency.
 
-![The Expenses page for Lisbon & Porto: $2,963.74 spent, $1,487.42 as your share, $849.38 owed to you, and each expense listed in euros with its dollar value and who paid](../../assets/app-expenses.png)
+![The Expenses page for Lisbon & Porto: $2,968.98 spent, $1,490.22 as your share, $851.82 owed to you, and the expenses grouped by kind with each kind's total](../../assets/app-expenses.png)
 
 Whichever way you do it, decide before you go, write it down as you go, and settle once. Then the last night of the trip can just be the last night of the trip.

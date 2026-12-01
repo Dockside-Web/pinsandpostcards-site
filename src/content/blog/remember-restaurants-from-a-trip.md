@@ -45,6 +45,6 @@ Years from now you won't remember which trip it was. Search fixes that. Being ab
 
 The best reason to keep good notes is that someone will ask. When they do, send them the whole city in one link instead of five texts and a screenshot. A [shared destination page](/share-travel-tips) has every spot you loved there, with your ratings and notes, and your friend doesn't need an account to open it.
 
-![The Trips page in the app: a search box and cards for a Charleston visit, Mexico City and a long weekend in Marrakech, each with a cover photo, its month and how many spots](../../assets/app-trips.png)
+![The Trips page in the app: 38 trips under a photo of a waterfall, a search box for trips, spots and dishes, and cards for 2026](../../assets/app-trips.png)
 
 Next trip, try it: one minute before bed, each night. When someone asks where you ate, you'll be able to tell them.
