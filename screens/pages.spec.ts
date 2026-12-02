@@ -14,6 +14,7 @@ const PAGES: [string, string][] = [
   ["changelog", "/changelog"],
   ["contact", "/contact"],
   ["pricing", "/pricing"],
+  ["update-payment", "/update-payment"],
   ["privacy", "/privacy"],
   ["terms", "/terms"],
   ["refunds", "/refunds"],

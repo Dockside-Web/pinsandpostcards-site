@@ -11,7 +11,7 @@ if (missingRequired.length) {
 }
 
 // Pages that should never appear in the sitemap (also set `noindex` on them).
-const sitemapExclude = ["/404", "/checkout"];
+const sitemapExclude = ["/404", "/checkout", "/update-payment"];
 
 export default defineConfig({
   // Set `url` in src/site.config.ts
