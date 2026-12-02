@@ -10,7 +10,7 @@ export const appLink = (path: string) => `${appUrl}${path}`;
 export const signupUrl = appLink("/signup");
 // Pricing's: Sign up (which has Log in, and passes on anyone logged in already), then
 // the app's Plans, which goes straight on to pay.
-export const buyUrl = (plan: "yearly" | "lifetime") => appLink(`/signup?next=${encodeURIComponent(`/plan?buy=${plan}`)}`);
+export const buyUrl = (plan: "monthly" | "yearly" | "lifetime") => appLink(`/signup?next=${encodeURIComponent(`/plan?buy=${plan}`)}`);
 export const loginUrl = appLink("/login");
 // The read-only demo: its own address, which signs whoever opens it in to the demo account.
 export const demoUrl = site.app.demoUrl;

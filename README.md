@@ -79,8 +79,3 @@ built from the Dockside `astro-website-template`, deployed to Cloudflare Workers
 
 The site and the app share one brand (the design canvas's "Final" artboards): the app's
 screenshots are of the app as it is now, light mode, from the demo account.
-
-## Before launch
-
-- [ ] Photos are free Unsplash stock for now (hero lake, closing fjord, the five trip cards). Swap
-      in your own when you have them

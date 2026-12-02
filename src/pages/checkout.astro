@@ -40,6 +40,9 @@ const button = "inline-flex min-h-12 cursor-pointer items-center justify-center 
 
       <section class="mt-10 rounded-2xl border border-line bg-white px-6 py-8 sm:px-8" data-paying hidden>
         <h1 class="font-headers text-2xl font-semibold text-ink" data-name>Pins &amp; Postcards Plus</h1>
+        <p class="mt-2 font-headers text-4xl leading-none font-bold text-ink" data-price="monthly" hidden>
+          {PRICES.monthly}<span class="text-base font-medium text-muted"> a month</span>
+        </p>
         <p class="mt-2 font-headers text-4xl leading-none font-bold text-ink" data-price="yearly" hidden>
           {PRICES.yearly}<span class="text-base font-medium text-muted"> a year</span>
         </p>
@@ -137,8 +140,8 @@ const button = "inline-flex min-h-12 cursor-pointer items-center justify-center 
       if (/^txn_\w+$/.test(transactionId) && token) {
         part("nothing").hidden = true;
         part("paying").hidden = false;
-        if (plan === "yearly" || plan === "lifetime") {
-          part("name").textContent = plan === "yearly" ? "Plus, yearly" : "Founding member";
+        if (plan === "monthly" || plan === "yearly" || plan === "lifetime") {
+          part("name").textContent = plan === "monthly" ? "Plus, monthly" : plan === "yearly" ? "Plus, yearly" : "Founding member";
           page.querySelector<HTMLElement>(`[data-price="${plan}"]`)!.hidden = false;
         }
         part("open").addEventListener("click", () => void open());

@@ -1,43 +1,41 @@
 ---
-// Pricing: the hero every inner page has (PageHero), then the three plans side by
-// side on white cards (Free, Plus yearly, Founding member) and a few questions,
-// then the closing band. The app's /plan page shows the same three cards: change
-// them together. Free's button signs up; the others sign up or log in, then go straight on to pay.
+// Pricing: the hero every inner page has (PageHero), then a card for each way to
+// pay for Plus (monthly, yearly, then Founding member), a line into Free, and a table
+// comparing Free and Plus. The app's /plan page shows the same cards and table:
+// change them together. Free's buttons sign up; the others sign up or log in, then
+// go straight on to pay.
 //
 // In the nav and footer. Its prices are src/lib/prices.ts.
 import Button from "../components/Button.astro";
 import CTA from "../components/CTA.astro";
 import PageHero from "../components/PageHero.astro";
 import Layout from "../layouts/Layout.astro";
-import { buyUrl, demoUrl, signupUrl } from "../lib/links";
+import { buyUrl, signupUrl } from "../lib/links";
 import { PRICES } from "../lib/prices";
 
-const FREE_COVERS = 5;
+// The app's FREE_TRIPS (its src/lib/paid.ts).
+const FREE_TRIPS = 10;
 // Whether Founding member is offered: turned off here together with the app's
 // FOUNDING_OPEN (its wrangler.jsonc).
 const FOUNDING_OPEN = true;
 
 const metaDescription =
-  "Pins & Postcards is free for everything it's for: trips, spots, your travel map, splitting costs and sharing. The Plus plan adds map styles, Stats and covers on every trip.";
+  "Start your travel map free: your first ten trips, every spot and every split bill. Plus makes room for a lifetime of trips, with photo galleries, map styles and Stats.";
 
 const tiers = [
   {
-    name: "Free",
-    price: "$0",
-    per: null,
-    line: "Everything the app is for.",
-    items: ["Trips, spots and destinations", "My World, homes and your wishlist", "Expenses and settling up", "Share links and shared trips", `Covers on ${FREE_COVERS} trips`],
-    variant: "sage" as const,
-    button: { label: "Get Started", href: signupUrl },
+    name: "Plus",
+    price: PRICES.monthly,
+    per: "a month",
+    line: "Renews each month. Cancel any time.",
+    button: { label: "Get Plus", href: buyUrl("monthly") },
     featured: false,
   },
   {
     name: "Plus",
     price: PRICES.yearly,
     per: "a year",
-    line: "Everything in Free, and:",
-    items: ["Map style: five looks, six pin sets", "Stats: countries, flags, records", "Covers on every trip", "Import from Google Maps (coming soon)", "Cancel any time"],
-    variant: "cta" as const,
+    line: "Renews each year. Cancel any time.",
     button: { label: "Get Plus", href: buyUrl("yearly") },
     featured: true,
   },
@@ -45,22 +43,55 @@ const tiers = [
     name: "Founding member",
     price: PRICES.lifetime,
     per: "once",
-    line: "Plus, paid once.",
-    items: ["Everything in Plus", "For as long as the app runs", "No renewals"],
-    variant: "cta" as const,
+    line: "Pay once. Never renews.",
     button: { label: "Become a Founding member", href: buyUrl("lifetime") },
     featured: false,
   },
 ];
 const offered = tiers.filter((tier) => FOUNDING_OPEN || tier.name !== "Founding member");
+
+// Free against Plus: true is a tick, false a cross, words say how much. The
+// app's /plan has the same table.
+type Cell = boolean | string;
+const groups: { name: string; rows: [string, Cell, Cell][] }[] = [
+  {
+    name: "Trips and spots",
+    rows: [
+      ["Trips", String(FREE_TRIPS), "Unlimited"],
+      ["Spots", "Unlimited", "Unlimited"],
+      ["Photos", "1 a trip, the cover", "100 a trip"],
+      ["Destinations and My World", true, true],
+      ["Homes and your wishlist", true, true],
+      ["Quick add", true, true],
+    ],
+  },
+  {
+    name: "Sharing and costs",
+    rows: [
+      ["Sharing", true, true],
+      ["Expenses", true, true],
+    ],
+  },
+  {
+    name: "Maps and stats",
+    rows: [
+      ["Map style", "Default", "5 looks, 6 pin sets"],
+      ["Stats", false, true],
+      ["Import from Google Maps", false, "Coming soon"],
+    ],
+  },
+  { name: "Your data", rows: [["Download your data", true, true]] },
+];
+const row = "grid grid-cols-[minmax(0,1fr)_4.5rem_6.5rem] items-stretch sm:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,1fr)]";
+const plusTint = "bg-mist/45";
 ---
 
 <Layout title="Pricing" description={metaDescription} nav="overlay">
-  <PageHero title="Pricing" lede="Free fills in your map. The Plus plan makes it the one you show everyone." slice="60%" seed={41} />
+  <PageHero title="Pricing" slice="60%" seed={41} />
 
   <div class="px-4 py-12 sm:px-6 md:py-16 lg:px-8">
-    <div class="mx-auto max-w-6xl">
-      <div class:list={["grid gap-6", FOUNDING_OPEN ? "lg:grid-cols-3" : "lg:grid-cols-2"]}>
+    <div class="mx-auto max-w-5xl">
+      <div class:list={["grid gap-6", offered.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"]}>
         {
           offered.map((tier) => (
             <section
@@ -72,20 +103,10 @@ const offered = tiers.filter((tier) => FOUNDING_OPEN || tier.name !== "Founding 
               <h2 class="font-headers text-2xl font-semibold text-ink">{tier.name}</h2>
               <p class="mt-3 font-headers text-5xl leading-none font-bold text-ink">
                 {tier.price}
-                {tier.per && <span class="text-base font-medium text-muted"> {tier.per}</span>}
+                <span class="text-base font-medium text-muted"> {tier.per}</span>
               </p>
-              <p class="mt-3 text-muted">{tier.line}</p>
-              <ul class="mt-6 mb-8 grid gap-3 text-body">
-                {tier.items.map((item) => (
-                  <li class="flex gap-2.5">
-                    <svg class="mt-1 size-4.5 shrink-0 text-sage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="m5 12 5 5 9-10" />
-                    </svg>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-              <Button href={tier.button.href} variant={tier.variant} size="sm" rel="nofollow" class="mt-auto self-start">
+              <p class="mt-3 mb-8 text-muted">{tier.line}</p>
+              <Button href={tier.button.href} variant="cta" size="sm" rel="nofollow" class="mt-auto self-start">
                 {tier.button.label}
               </Button>
             </section>
@@ -93,24 +114,78 @@ const offered = tiers.filter((tier) => FOUNDING_OPEN || tier.name !== "Founding 
         }
       </div>
 
-      <div class="mt-14 grid gap-x-12 gap-y-8 md:grid-cols-2">
-        <div>
-          <h2 class="font-headers text-lg font-semibold text-ink">What if I stop paying?</h2>
-          <p class="mt-1 text-body">Your trips, spots and photos stay. The Plus extras switch off.</p>
+      <p class="mt-6 text-center text-muted">
+        Or start on Free, with no card. <a href={signupUrl} rel="nofollow" class="font-semibold text-sage underline underline-offset-4">Get started</a>
+      </p>
+
+      <h2 class="mt-16 mb-6 text-center font-headers text-3xl font-semibold text-ink">Compare plans</h2>
+
+      <div class="overflow-hidden rounded-2xl border border-line bg-white text-body">
+        <div class={row}>
+          <span></span>
+          <div class="flex flex-col items-center justify-center gap-0.5 px-2 pt-5 pb-4 text-center sm:px-3">
+            <span class="font-headers text-lg font-semibold text-ink">Free</span>
+            <span class="text-sm text-muted">$0</span>
+          </div>
+          <div class:list={["flex flex-col items-center justify-center gap-0.5 px-2 pt-5 pb-4 text-center sm:px-3", plusTint]}>
+            <span class="font-headers text-lg font-semibold text-ink">Plus</span>
+            <span class="text-sm text-muted">From {PRICES.yearly} a year</span>
+          </div>
         </div>
-        <div>
-          <h2 class="font-headers text-lg font-semibold text-ink">Can I cancel?</h2>
-          <p class="mt-1 text-body">Any time. You keep Plus until the end of the year you paid for.</p>
-        </div>
-        <div>
-          <h2 class="font-headers text-lg font-semibold text-ink">Is my data mine?</h2>
-          <p class="mt-1 text-body">Yes. Download all of it from Settings, on any plan.</p>
-        </div>
-        <div>
-          <h2 class="font-headers text-lg font-semibold text-ink">Can I try it first?</h2>
-          <p class="mt-1 text-body">
-            <a href={demoUrl} rel="nofollow" class="text-sage underline underline-offset-4">The demo</a> has everything, Plus included, with no sign-up.
-          </p>
+        {
+          groups.map((group) => (
+            <Fragment>
+              <div class:list={[row, "border-t border-line bg-cream/60"]}>
+                <h3 class="px-4 pt-3 pb-2.5 text-xs font-semibold tracking-wider text-muted uppercase sm:px-5">{group.name}</h3>
+                <span />
+                <span class={plusTint} />
+              </div>
+              {group.rows.map(([label, free, plus]) => (
+                <div class:list={[row, "border-t border-line/60"]}>
+                  <span class="self-center px-4 py-3 text-ink sm:px-5">{label}</span>
+                  {[free, plus].map((cell, i) => (
+                    <span class:list={["flex items-center justify-center px-2 py-3 text-center sm:px-3", i === 1 && plusTint]}>
+                      {cell === true ? (
+                        <>
+                          <svg class="size-5 text-sage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m5 12 5 5 9-10" />
+                          </svg>
+                          <span class="sr-only">Included</span>
+                        </>
+                      ) : cell === false ? (
+                        <>
+                          <svg class="size-4.5 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                            <path d="M6 6l12 12M18 6 6 18" />
+                          </svg>
+                          <span class="sr-only">Not included</span>
+                        </>
+                      ) : (
+                        <span class:list={["text-sm", i === 1 ? "font-semibold text-ink" : "font-medium"]}>{cell}</span>
+                      )}
+                    </span>
+                  ))}
+                </div>
+              ))}
+            </Fragment>
+          ))
+        }
+        <!-- On a phone the cards above are the way in. -->
+        <div class="hidden border-t border-line sm:block">
+          <div class={row}>
+            <span></span>
+            <div class="flex items-center justify-center px-3 py-5">
+              <a
+                href={signupUrl}
+                rel="nofollow"
+                class="inline-flex min-h-11 items-center justify-center rounded-full border-2 border-sage px-6 text-base font-semibold text-sage transition-colors hover:bg-mist"
+              >
+                Get Started
+              </a>
+            </div>
+            <div class:list={["flex items-center justify-center px-3 py-5", plusTint]}>
+              <Button href={buyUrl("yearly")} variant="cta" size="sm" rel="nofollow">Get Plus</Button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
